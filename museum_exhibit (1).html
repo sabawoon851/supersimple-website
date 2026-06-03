@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canada in the 1950s – Museum Exhibit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FDFAF4;
+    --dark-ink: #1A1209;
+    --rust: #B84A1E;
+    --gold: #C8931A;
+    --forest: #2A4A2E;
+    --slate: #3D4A5C;
+    --muted: #7A6E60;
+    --border: #D4C9B0;
+    --section-gap: 6rem;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--dark-ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--dark-ink);
+    color: var(--cream);
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-texture {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.03) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.03) 40px);
+    pointer-events: none;
+  }
+  .hero-nav {
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+    z-index: 2;
+  }
+  .hero-nav .museum-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+  }
+  .hero-nav .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .hero-nav .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .hero-nav .nav-links a:hover { color: var(--cream); }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 4rem 2rem;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 2.5rem;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: rgba(245,240,232,0.65);
+    max-width: 42ch;
+    margin-top: 1.5rem;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-thesis-box {
+    border-left: 3px solid var(--rust);
+    padding: 1.25rem 1.75rem;
+    background: rgba(255,255,255,0.04);
+    max-width: 64ch;
+    font-size: 1rem;
+    color: rgba(245,240,232,0.85);
+    font-style: italic;
+    line-height: 1.7;
+  }
+  .hero-thesis-box strong {
+    font-style: normal;
+    color: var(--cream);
+    font-weight: 600;
+  }
+
+  .hero-footer {
+    padding: 1.5rem 4rem;
+    display: flex;
+    gap: 3rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+    z-index: 2;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+  .hero-stat .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.45);
+  }
+
+  /* SECTION WRAPPERS */
+  .section {
+    padding: var(--section-gap) 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-full {
+    padding: var(--section-gap) 0;
+  }
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 3rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    color: var(--dark-ink);
+  }
+  .section-intro {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 60ch;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 4rem;
+  }
+
+  /* CATEGORY BAND */
+  .category-band {
+    background: var(--dark-ink);
+    color: var(--cream);
+    padding: 1.5rem 4rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 0;
+  }
+  .category-band.rust { background: var(--rust); }
+  .category-band.forest { background: var(--forest); }
+  .category-band.slate { background: var(--slate); }
+  .category-band-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    opacity: 0.2;
+    line-height: 1;
+  }
+  .category-band-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+  .category-band-text p {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    font-style: italic;
+  }
+
+  /* EVENT CARDS */
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+  .event-card {
+    padding: 2rem;
+    border-right: 1px solid var(--border);
+    background: var(--warm-white);
+    display: flex;
+    flex-direction: column;
+  }
+  .event-card:last-child { border-right: none; }
+  .event-card + .event-card { border-top: 0; }
+  .event-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  .event-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 1rem;
+    color: var(--dark-ink);
+  }
+  .event-body {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    flex: 1;
+  }
+  .event-facts {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .event-fact {
+    font-size: 0.82rem;
+    color: var(--dark-ink);
+    padding: 0.3rem 0;
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.5;
+  }
+  .event-fact::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--rust);
+    font-weight: 700;
+  }
+
+  /* PULL QUOTE */
+  .pull-quote {
+    padding: 4rem;
+    background: var(--dark-ink);
+    color: var(--cream);
+  }
+  .pull-quote blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2.25rem);
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.4;
+    max-width: 48ch;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .pull-quote cite {
+    display: block;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 1.5rem;
+    font-style: normal;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 3rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 1px;
+    background: var(--border);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .tl-item:last-child { border-bottom: none; margin-bottom: 0; }
+  .tl-dot {
+    position: absolute;
+    left: -2.625rem;
+    top: 0.35rem;
+    width: 10px;
+    height: 10px;
+    background: var(--rust);
+    border-radius: 50%;
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 1px var(--rust);
+  }
+  .tl-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.4rem;
+  }
+  .tl-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .tl-body {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* TWO COL */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  /* LEGACY CARDS */
+  .legacy-card {
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+    background: var(--warm-white);
+  }
+  .legacy-icon {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+  }
+  .legacy-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .legacy-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* STAT STRIP */
+  .stat-strip {
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    text-align: center;
+  }
+  .strip-stat .big {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.75rem;
+    font-weight: 900;
+    color: var(--rust);
+    line-height: 1;
+    display: block;
+  }
+  .strip-stat .desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+    line-height: 1.5;
+  }
+
+  /* PHOTO PLACEHOLDER */
+  .photo-placeholder {
+    aspect-ratio: 4/3;
+    background: var(--slate);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.4);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    gap: 0.5rem;
+  }
+  .photo-placeholder .caption {
+    font-style: italic;
+    font-family: 'Source Serif 4', serif;
+    font-size: 12px;
+    opacity: 0.6;
+    letter-spacing: 0;
+    text-transform: none;
+    margin-top: 0.25rem;
+    padding: 0 1.5rem;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .photo-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.5rem;
+    text-align: center;
+  }
+
+  /* WORKS CITED */
+  .works-cited {
+    background: var(--dark-ink);
+    color: rgba(245,240,232,0.65);
+    padding: 4rem;
+  }
+  .works-cited h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--cream);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .works-cited ol {
+    padding-left: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 3rem;
+    font-size: 0.82rem;
+    font-style: italic;
+    line-height: 1.6;
+  }
+  .works-cited li { padding-left: 0.25rem; }
+
+  /* FOOTER */
+  .site-footer {
+    background: #0E0A04;
+    color: rgba(245,240,232,0.3);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.7s ease forwards;
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; transform: none; }
+  }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero-title { animation-delay: 0.25s; }
+  .hero-subtitle { animation-delay: 0.4s; }
+  .hero-thesis-box { animation-delay: 0.55s; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-texture"></div>
+  <nav class="hero-nav">
+    <span class="museum-name">CHC2D1 — Digital Museum Exhibit</span>
+    <ul class="nav-links">
+      <li><a href="#political">Political</a></li>
+      <li><a href="#social">Social</a></li>
+      <li><a href="#economic">Economic</a></li>
+      <li><a href="#legacy">Legacy</a></li>
+    </ul>
+  </nav>
+  <div class="hero-content">
+    <p class="hero-eyebrow fade-in">Canada's Most Transformative Decade</p>
+    <h1 class="hero-title fade-in">The<br><em>Fifties</em></h1>
+    <p class="hero-subtitle fade-in">How a single decade built the Canada we know today — from peacekeeping to pipelines, baby booms to television.</p>
+    <div class="hero-thesis-box fade-in">
+      <strong>Thesis:</strong> The 1950s was the most transformative decade in 20th-century Canadian history because it marked Canada's emergence as a modern, prosperous, and internationally recognized nation — laying the foundation for the Canada that exists today.
+    </div>
+  </div>
+  <div class="hero-footer">
+    <div class="hero-stat"><span class="num">30%</span><span class="label">Population growth in one decade</span></div>
+    <div class="hero-stat"><span class="num">26,000</span><span class="label">Canadians served in Korea</span></div>
+    <div class="hero-stat"><span class="num">1952</span><span class="label">CBC Television launches</span></div>
+    <div class="hero-stat"><span class="num">1959</span><span class="label">St. Lawrence Seaway opens</span></div>
+    <div class="hero-stat"><span class="num">1957</span><span class="label">Nobel Peace Prize — Pearson</span></div>
+  </div>
+</section>
+
+<!-- STAT STRIP -->
+<div class="stat-strip">
+  <div class="strip-stat"><span class="big">38K</span><p class="desc">Hungarian refugees welcomed in 1956–57 — largest single refugee intake in Canadian history at the time</p></div>
+  <div class="strip-stat"><span class="big">1.5M</span><p class="desc">Immigrants arrived in Canada during the 1950s, reshaping cities like Toronto, Montreal, and Winnipeg</p></div>
+  <div class="strip-stat"><span class="big">80%</span><p class="desc">Of Canadian households owned a television by the end of the decade</p></div>
+  <div class="strip-stat"><span class="big">$470M</span><p class="desc">Combined cost of the St. Lawrence Seaway — the largest infrastructure project in North American history</p></div>
+</div>
+
+<!-- POLITICAL SECTION -->
+<div id="political" class="category-band rust">
+  <div class="category-band-num">01</div>
+  <div class="category-band-text">
+    <h2>Political Change</h2>
+    <p>Three turning points that redefined Canada's place in the world and at home</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">Political Change</div>
+  <h2 class="section-title">From Colony to Independent Voice</h2>
+  <p class="section-intro">The 1950s saw Canada shed the last traces of colonial followership and assert a genuinely independent foreign policy — with lasting consequences for how Canada sees itself.</p>
+
+  <div class="events-grid">
+    <div class="event-card">
+      <div class="event-year">1950 – 1953</div>
+      <h3 class="event-title">The Korean War &amp; NATO Commitment</h3>
+      <p class="event-body">Canada became a founding NATO member (1949) and immediately proved its commitment by sending over 26,000 troops to Korea — its first major armed conflict since WWII. Cold War defence spending consumed nearly half the federal budget by 1953, permanently ending Canada's peacetime isolationism.</p>
+      <div class="event-facts">
+        <div class="event-fact">516 Canadians killed in action in Korea</div>
+        <div class="event-fact">Canadian troops stationed in West Germany throughout the decade</div>
+        <div class="event-fact">NATO membership locked Canada into Western collective defence permanently</div>
+        <div class="event-fact">Defence was nearly 50% of the federal budget by 1953</div>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-year">1956</div>
+      <h3 class="event-title">Suez Crisis &amp; the Birth of Peacekeeping</h3>
+      <p class="event-body">When Britain, France, and Israel invaded Egypt, Canadian diplomat Lester B. Pearson proposed the world's first UN Emergency Force. His idea — interposing a neutral force between warring sides — defined "peacekeeping" as a concept and won him the 1957 Nobel Peace Prize.</p>
+      <div class="event-facts">
+        <div class="event-fact">Canada contributed the largest national contingent to UNEF</div>
+        <div class="event-fact">Canada sided against Britain — a declaration of independent foreign policy</div>
+        <div class="event-fact">Pearson later became Prime Minister (1963), institutionalizing peacekeeping</div>
+        <div class="event-fact">Peacekeeping remains a cornerstone of Canadian identity today</div>
+      </div>
+    </div>
+    <div class="event-card">
+      <div class="event-year">1956 – 1957</div>
+      <h3 class="event-title">The Pipeline Debate &amp; End of Liberal Rule</h3>
+      <p class="event-body">The Liberal government's attempt to push through a pipeline deal with American-backed Trans-Canada PipeLines — using parliamentary closure to shut down debate — triggered a national scandal about American economic control. John Diefenbaker exploited the controversy to end 22 years of Liberal rule.</p>
+      <div class="event-facts">
+        <div class="event-fact">Diefenbaker won 1957 election; 1958 majority — first in decades for Conservatives</div>
+        <div class="event-fact">Pipeline Debate sparked lasting debate about U.S. ownership of Canadian resources</div>
+        <div class="event-fact">Became a landmark case study in parliamentary democracy and government overreach</div>
+        <div class="event-fact">Directly led to economic nationalism debates that shaped policy for decades</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pull-quote">
+  <blockquote>"The idea of an international police force of sufficient strength to prevent war, to make aggression too costly, is one which should appeal to all countries."</blockquote>
+  <cite>— Lester B. Pearson, 1956 — Nobel Peace Prize, 1957</cite>
+</div>
+
+<!-- SOCIAL SECTION -->
+<div id="social" class="category-band forest">
+  <div class="category-band-num">02</div>
+  <div class="category-band-text">
+    <h2>Social &amp; Cultural Change</h2>
+    <p>Three seismic shifts in who Canadians were, where they lived, and what they watched</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">Social &amp; Cultural Change</div>
+  <h2 class="section-title">A Nation Remade</h2>
+  <p class="section-intro">The baby boom, mass immigration, and the arrival of television transformed Canada's demographic landscape, cultural identity, and daily life in ways that still reverberate today.</p>
+
+  <div class="two-col" style="margin-bottom: 4rem;">
+    <div>
+      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 1rem;">The Baby Boom &amp; Suburban Explosion</h3>
+      <p style="color: var(--muted); margin-bottom: 1rem; font-size: 0.95rem;">Canada's population surged from 13.7 million to nearly 18 million in a single decade — a 30% increase driven by one of the highest birth rates in the world. New suburban communities like Don Mills (Toronto) and Laval (Montreal) were built from scratch to accommodate the growth.</p>
+      <div class="event-facts" style="border-top: 1px solid var(--border); padding-top: 1rem;">
+        <div class="event-fact">Mass car ownership reshaped Canadian geography: highways, malls, drive-ins replaced city centres</div>
+        <div class="event-fact">The baby boom generation would drive every major social revolution of the late 20th century</div>
+        <div class="event-fact">Demand for schools, hospitals, and infrastructure exploded — expanding government's role permanently</div>
+      </div>
+    </div>
+    <div>
+      <div class="photo-placeholder">
+        <span>📸</span>
+        <span>Historical Image</span>
+        <span class="caption">Suggested: Aerial photograph of Don Mills, Ontario, ca. 1955 — one of Canada's first planned suburbs</span>
+      </div>
+      <p class="photo-label">Don Mills, Ontario — Canada's first planned suburb, built 1952–1965</p>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-bottom: 4rem;">
+    <div>
+      <div class="photo-placeholder">
+        <span>📸</span>
+        <span>Historical Image</span>
+        <span class="caption">Suggested: Hungarian refugees arriving by ship at Halifax or Quebec City, 1956–57</span>
+      </div>
+      <p class="photo-label">Hungarian refugees arrive in Canada, 1956–1957</p>
+    </div>
+    <div>
+      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 1rem;">Immigration &amp; the Roots of Multiculturalism</h3>
+      <p style="color: var(--muted); margin-bottom: 1rem; font-size: 0.95rem;">Over 1.5 million immigrants arrived in Canada during the 1950s. When Soviet tanks crushed the Hungarian Revolution in 1956, Canada responded by accepting nearly 38,000 refugees — the largest single refugee movement in Canadian history at the time.</p>
+      <div class="event-facts" style="border-top: 1px solid var(--border); padding-top: 1rem;">
+        <div class="event-fact">Immigrants from Italy, Germany, the Netherlands, and Eastern Europe transformed major Canadian cities</div>
+        <div class="event-fact">Hungarian refugee response set the humanitarian tradition that led to official Multiculturalism Act (1971)</div>
+        <div class="event-fact">Immigration policy was still racially restrictive but beginning a slow shift toward the 1967 points system</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 1rem;">CBC Television &amp; the Consumer Revolution</h3>
+    <div class="two-col">
+      <p style="color: var(--muted); font-size: 0.95rem; line-height: 1.75;">CBC Television launched on September 6, 1952 in Montreal and Toronto. By decade's end, nearly 80% of Canadian households owned a TV — creating Canada's first truly national, shared culture. Television advertising launched the modern consumer economy: credit cards, shopping centres, and brand loyalty restructured Canadian life entirely. But American programming flooding Canadian screens also ignited the first serious debate about cultural sovereignty — a debate that continues today in arguments over Netflix regulation.</div>
+      <div class="event-facts" style="border-top: 1px solid var(--border); padding-top: 1.25rem;">
+        <div class="event-fact">CBC TV launched September 6, 1952 — one of the defining cultural events of the century</div>
+        <div class="event-fact">New credit instruments made mass consumption possible for the working and middle class</div>
+        <div class="event-fact">American programming sparked early CanCon debates, eventually leading to CRTC regulations</div>
+        <div class="event-fact">Department store credit cards and instalment plans transformed purchasing habits permanently</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ECONOMIC SECTION -->
+<div id="economic" class="category-band slate">
+  <div class="category-band-num">03</div>
+  <div class="category-band-text">
+    <h2>Economic Change</h2>
+    <p>The resource boom, the Seaway, and the foundations of Canada's welfare state</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">Economic Change</div>
+  <h2 class="section-title">Boom, Build, Belong</h2>
+  <p class="section-intro">The 1950s transformed Canada from a mid-sized agricultural and manufacturing economy into a resource superpower — while simultaneously laying the groundwork for the social safety net that defines Canadian society.</p>
+
+  <div style="margin-bottom: 3rem;">
+    <div class="section-label">Timeline of Economic Transformation</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1947 → 1950s</div>
+        <h4 class="tl-title">The Leduc Oil Discovery &amp; Resource Boom</h4>
+        <p class="tl-body">The Leduc #1 oil well (Feb 13, 1947) ignited the Alberta oil boom that defined the 1950s. By mid-decade, Alberta produced over 100 million barrels of oil annually, transforming the western economy. Canada also became the world's leading uranium producer, supplying both American nuclear weapons programs and civilian reactors. By 1957, over 70% of Canadian oil was foreign (mostly American) owned — raising the economic sovereignty question that would haunt Canadian politics for decades.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1954 – 1959</div>
+        <h4 class="tl-title">The St. Lawrence Seaway</h4>
+        <p class="tl-body">A joint Canada-U.S. engineering megaproject, the Seaway opened on April 25, 1959 — allowing ocean-going ships to travel from the Atlantic deep into the Great Lakes. Canada's share of the $470 million cost was approximately $336 million. It created 22,000 construction jobs, transformed trade routes for Ontario and Quebec, and enabled direct export of Canadian grain and manufactured goods from Great Lakes ports. Entire towns and Indigenous communities were displaced as land was flooded — demonstrating that 1950s "progress" came with serious human costs.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1957</div>
+        <h4 class="tl-title">Hospital Insurance Act &amp; the Welfare State</h4>
+        <p class="tl-body">The federal Hospital Insurance and Diagnostic Services Act created the framework for universal hospital coverage — the direct precursor to Medicare (1966). Union membership grew significantly through the decade as auto, steel, and mining workers won major contracts, raising real wages approximately 20% and creating Canada's mass consumer middle class. Family allowances, unemployment insurance, and veterans' benefits expanded the safety net. This is the decade Canada chose a different social model from the United States.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="photo-placeholder" style="aspect-ratio: 21/7;">
+    <span>📸</span>
+    <span>Historical Image</span>
+    <span class="caption">Suggested: Construction of the St. Lawrence Seaway, ca. 1957 — workers, excavation equipment, locks under construction</span>
+  </div>
+  <p class="photo-label">Construction of the St. Lawrence Seaway, 1954–1959 — the largest infrastructure project in North American history at the time</p>
+</div>
+
+<!-- LEGACY SECTION -->
+<hr class="divider">
+
+<div id="legacy" class="section">
+  <div class="section-label">Why It Matters</div>
+  <h2 class="section-title">The 1950s in Modern Canada</h2>
+  <p class="section-intro">Every element of the 1950s transformation has a direct connection to Canada as it exists today. This is not a distant decade — it is the foundation.</p>
+
+  <div class="three-col">
+    <div class="legacy-card">
+      <div class="legacy-icon">🕊️</div>
+      <h3>Peacekeeping Identity</h3>
+      <p>Canada's reputation as a global peacekeeper — still a core part of national identity — was born at the Suez Crisis. Pearson's 1956 idea created a concept that Canada has led ever since.</p>
+    </div>
+    <div class="legacy-card">
+      <div class="legacy-icon">🏥</div>
+      <h3>Universal Healthcare</h3>
+      <p>The 1957 Hospital Insurance Act is the direct ancestor of Medicare (1966) and the healthcare system Canadians cherish most. The decision to build a welfare state rather than a purely market economy was made in this decade.</p>
+    </div>
+    <div class="legacy-card">
+      <div class="legacy-icon">🛢️</div>
+      <h3>The Energy Economy</h3>
+      <p>The oil economy that defines Alberta, drives national unity tensions, and powers federal revenues began with the Leduc boom and 1950s investment. The pipeline debates of today echo the Pipeline Debate of 1956.</p>
+    </div>
+    <div class="legacy-card">
+      <div class="legacy-icon">🌍</div>
+      <h3>Multiculturalism</h3>
+      <p>The 1950s immigration wave and the Hungarian refugee response set Canada on the path to official Multiculturalism (1971). The openness shown in 1956 directly shaped Canada's identity as a nation of immigrants.</p>
+    </div>
+    <div class="legacy-card">
+      <div class="legacy-icon">📺</div>
+      <h3>Cultural Sovereignty</h3>
+      <p>The debate about American cultural domination launched by 1950s TV is alive today in arguments over Netflix, Spotify, and online streaming regulation. The CRTC's entire mandate was born from 1950s concerns.</p>
+    </div>
+    <div class="legacy-card">
+      <div class="legacy-icon">👶</div>
+      <h3>The Baby Boom Generation</h3>
+      <p>The generation born in the 1950s drove every major cultural, political, and economic trend of the late 20th century — from the 1960s social revolution to the housing boom of the 1980s and 1990s.</p>
+    </div>
+  </div>
+</div>
+
+<!-- WORKS CITED -->
+<div class="works-cited">
+  <h2>Works Cited</h2>
+  <ol>
+    <li>Berton, Pierre. <em>The Comfortable Pew.</em> McClelland &amp; Stewart, 1965.</li>
+    <li>Bothwell, Drummond &amp; English. <em>Canada Since 1945.</em> U of Toronto Press, 1989.</li>
+    <li>CBC Archives. "Founding of NATO." <em>CBC Learning,</em> cbc.ca/archives.</li>
+    <li>Hillmer &amp; Granatstein. <em>Empire to Umpire.</em> Copp Clark Longman, 1994.</li>
+    <li>Levine, Allan. <em>Canada: A People's History.</em> McClelland &amp; Stewart, 2001.</li>
+    <li>Morton, Desmond. <em>A Short History of Canada.</em> 6th ed., McClelland &amp; Stewart, 2006.</li>
+    <li>"The 1950s." <em>The Canadian Encyclopedia,</em> Historica Canada, thecanadianencyclopedia.ca.</li>
+    <li>"Korean War." <em>The Canadian Encyclopedia,</em> Historica Canada, thecanadianencyclopedia.ca.</li>
+    <li>"Suez Crisis." <em>The Canadian Encyclopedia,</em> Historica Canada, thecanadianencyclopedia.ca.</li>
+    <li>"St. Lawrence Seaway." <em>The Canadian Encyclopedia,</em> Historica Canada, thecanadianencyclopedia.ca.</li>
+    <li>"Trans-Canada Pipeline Debate." <em>The Canadian Encyclopedia,</em> Historica Canada, thecanadianencyclopedia.ca.</li>
+  </ol>
+</div>
+
+<footer class="site-footer">
+  <span>CHC2D1 — Decades Assignment — Option B: Digital Museum Exhibit</span>
+  <span>The 1950s: Canada's Most Transformative Decade</span>
+</footer>
+
+</body>
+</html>
